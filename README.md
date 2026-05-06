@@ -1,9 +1,7 @@
 # Unpack RAW10 image data
 
 
-# Setup
-
-A Raspberry Pi Zero was used to record image data.
+# Setup for Raspberry Pi Zero
 
 ## OV9281
 
@@ -44,3 +42,7 @@ Take series of RAW images at maximum sensor resolution:
 ```bash
 rpicam-raw -t 2000 --segment 1 -o vd56g3%05d.raw --framerate 8 --width 1124 --height 1364
 ```
+
+## Setup for ESP32-P4
+
+TBD
