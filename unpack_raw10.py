@@ -10,13 +10,20 @@ the first 4 bytes contain the 8 high order bits of the pixels, and the
 same order.
 """
 
-def unpack_raw10(fname:str, stride:int, width:int, height:int) -> np.ndarray:
+def unpack_raw10(fname:str, width:int, height:int, stride:int=None) -> np.ndarray:
+    
+    # number of data bytes per scanline (excludes padding)
+    width_bytes = int(width * 5 / 4)
+
+    if stride is None:
+        # try to guess the actual line length in memory
+        # assume that lines are a multiple of 32 bytes
+        stride = int(width_bytes/32+0.5) * 32
+    
     pixels_packed = np.fromfile(fname, dtype=np.uint8)
 
     img = np.empty((height, width), dtype=np.uint16)
 
-    # number of data bytes per scanline (excludes padding)
-    width_bytes = int(width * 5 / 4)
 
     for line in range(height):
         linedata = pixels_packed[(line*stride):(line*stride+width_bytes)]
